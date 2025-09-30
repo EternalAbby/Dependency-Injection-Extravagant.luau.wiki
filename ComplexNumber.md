@@ -279,25 +279,25 @@ This sub-section includes every raw methods that are the equivalent counterparts
 
 Modify the components of `self` to its additive inverse.
 
-### :raw_add(...: RawComplexNumber): nil
+### :raw_add(...: AnyNumber): nil
 
 ---
 
 Modify the components of `self` by performing addition to it for each operand.
 
-### :raw_sub(...: RawComplexNumber): nil
+### :raw_sub(...: AnyNumber): nil
 
 ---
 
 Modify the components of `self` by performing subtraction to it for each operand.
 
-### :raw_mul(...: RawComplexNumber): nil
+### :raw_mul(...: AnyNumber): nil
 
 ---
 
 Modify the components of `self` by performing multiplication to it for each operand.
 
-### :raw_div(...: RawComplexNumber): nil
+### :raw_div(...: AnyNumber): nil
 
 ---
 
@@ -305,7 +305,7 @@ Modify the components of `self` by performing division to it for each operand.
 
 At any point, attempting to divide by 0 (or the complex number, `0 + 0𝒊`) will throw an error.
 
-### :raw_idiv(...: RawComplexNumber): nil
+### :raw_idiv(...: AnyNumber): nil
 
 ---
 
@@ -323,43 +323,52 @@ Although this raw method is defined in the source code, it does not have any fun
 
 *Note: As of v1.1.0, attempting to use this raw method will always throw an error.*
 
-### :raw_pow(...: RawComplexNumber): nil
+### :raw_pow(...: AnyNumber): nil
 
 ---
 
 Modify the components of `self` by performing exponentiation to it for each operand.
 
-For edge cases, the results are the ones listed in `__pow()` metamethod.
+Here's a list of every edge cases and its return values.
+
+| Index | Edge case          | Result                                                         |
+|-------|--------------------|----------------------------------------------------------------|
+| 1     | 0 ^ 0              | 1 + 0𝒊                                                         |
+| 2     | 0 ^ purely-complex | Error: Undefined limit behavior for purely imaginary exponent. |
+| 3     | 0 ^ +real          | 0 + 0𝒊                                                         |
+| 4     | 0 ^ -real          | Error: Attempted to perform division by zero.                  |
+
+*Note: For case 1 and 3, the returned value is a new `ComplexNumber` object, not a `number` primitive type.*
 
 ## Raw Methods - Equality Comparison
 
 This sub-section includes every raw methods that are the equivalent counterparts of the `Metamethods - Equality Comparison` section.
 
-### :raw_eq(...: RawComplexNumber): boolean
+### :raw_eq(...: ObjectOnly): boolean
 
 ---
 
 Returns a `boolean` determining whether `self` is equivalent to every operands by comparing the `magnitude`.
 
-### :raw_lt(...: RawComplexNumber): boolean
+### :raw_lt(...: ObjectOnly): boolean
 
 ---
 
 Returns a `boolean` determining whether `self` is less than every operands by comparing the `magnitude`.
 
-### :raw_le(...: RawComplexNumber): boolean
+### :raw_le(...: ObjectOnly): boolean
 
 ---
 
 Returns a `boolean` determining whether `self` is less than or equal to every operands by comparing the `magnitude`.
 
-### :raw_gt(...: RawComplexNumber): boolean
+### :raw_gt(...: ObjectOnly): boolean
 
 ---
 
 Returns a `boolean` determining whether `self` is greater than every operands by comparing the `magnitude`.
 
-### :raw_ge(...: RawComplexNumber): boolean
+### :raw_ge(...: ObjectOnly): boolean
 
 ---
 
@@ -449,7 +458,7 @@ Creates a new `ComplexNumber` object that is the additive inverse of `a`.
 
 Returns the new `ComplexNumber` object. If `a` is not a `ComplexNumber`, throws an error.
 
-### .__add(a: ComplexNumber | number, b: ComplexNumber | number): ComplexNumber
+### .__add(a: Anynumber, b: Anynumber): ComplexNumber
 
 ---
 
@@ -457,7 +466,7 @@ Creates a new `ComplexNumber` object that is the sum of `a` and `b`.
 
 Returns the new `ComplexNumber` object. If neither `a`, or `b` is the correct type, throws an error.
 
-### .__sub(a: ComplexNumber | number, b: ComplexNumber | number): ComplexNumber
+### .__sub(a: Anynumber, b: Anynumber): ComplexNumber
 
 ---
 
@@ -465,7 +474,7 @@ Creates a new `ComplexNumber` object that is the difference of `a` and `b`.
 
 Returns the new `ComplexNumber` object. If neither `a`, or `b` is the correct type, throws an error.
 
-### .__mul(a: ComplexNumber | number, b: ComplexNumber | number): ComplexNumber
+### .__mul(a: Anynumber, b: Anynumber): ComplexNumber
 
 ---
 
@@ -473,7 +482,7 @@ Creates a new `ComplexNumber` object that is the product of `a` and `b`.
 
 Returns the new `ComplexNumber` object. If neither `a`, or `b` is the correct type, throws an error.
 
-### .__div(a: ComplexNumber | number, b: ComplexNumber | number): ComplexNumber
+### .__div(a: Anynumber, b: Anynumber): ComplexNumber
 
 ---
 
@@ -483,7 +492,7 @@ Attempting to divide by 0 will throw an error.
 
 Returns the new `ComplexNumber` object. If neither `a`, or `b` is the correct type, throws an error.
 
-### .__idiv(a: ComplexNumber | number, b: ComplexNumber | number): ComplexNumber
+### .__idiv(a: Anynumber, b: Anynumber): ComplexNumber
 
 ---
 
@@ -495,13 +504,13 @@ Equivalent to using `.__div()` metamethod, then applying `math.floor()` to the r
 
 Returns the new `ComplexNumber` object. If neither `a`, or `b` is the correct type, throws an error.
 
-#### .__mod(a: ComplexNumber | number, b: ComplexNumber | number): nil
+#### .__mod(a: Anynumber, b: Anynumber): nil
 
 Although this metamethod is defined in the source code, it does not have any functionality. This method is planned.
 
 As of v1.0.0, attempting to use the `%` operator will always throw an error.
 
-### .__pow(a: ComplexNumber | number, b: ComplexNumber | number): ComplexNumber
+### .__pow(a: Anynumber, b: Anynumber): ComplexNumber
 
 ---
 
@@ -524,9 +533,9 @@ Returns the new `ComplexNumber` object. If neither `a`, or `b` is the correct ty
 
 All of these metamethods compute the magnitude of both `a` and `b` to compare. Internally, only the dot product is computed to reduce 2 `sqrt` operations.
 
-All of these metamethods only fire when both `a` and `b` have this `metatable`. For reasons why, refer to this [link here](https://create.roblox.com/docs/luau/metatables#metamethods).
+All of these metamethods only fire when both `a` and `b` have this `metatable`. For reasons why, refer to this [link here](https://create.roblox.com/docs/luau/metatables#metamethods). Properties of `.__lt` and `.__le` are also described in the link.
 
-Instead of using the magnitude, these functions uses the dot product as the `sqrt` function would be unnecessary.
+An optimization used is to calculate the dot product of the `ComplexNumber` instead of the magnitude to reduce 1 `sqrt` operation. This is because calculating the magnitude is essentially calculating the dot product then performing `sqrt`.
 
 ### .__eq(a: ComplexNumber, b: ComplexNumber): boolean
 
@@ -542,7 +551,7 @@ Returns `true` if equivalent. Otherwise, returns `false`.
 
 Determines whether `a` is *strictly less than* `b` (or the expression `a < b`).
 
-Because this is also used for *strictly greater than*, this metamethod is equivalent to determining whether `b` is *strictly greater than* `a` (or the expression `b > a`). For reasons why, they are also outlined in the link above.
+Because this is also used for *strictly greater than*, this metamethod is equivalent to determining whether `b` is *strictly greater than* `a` (or the expression `b > a`).
 
 Returns `true` if `a` is strictly less than `b`. Otherwise, returns `false`.
 
@@ -552,7 +561,7 @@ Returns `true` if `a` is strictly less than `b`. Otherwise, returns `false`.
 
 Determines whether `a` is *less than or equal to* `b` (or the expression `a <= b`).
 
-Because this is also used for *greater than or equal to*, this metamethod is equivalent to determining whether `b` is *greater than or equal to* `a` (or the expression `b >= a`). For reasons why, they are also outlined in the link above.
+Because this is also used for *greater than or equal to*, this metamethod is equivalent to determining whether `b` is *greater than or equal to* `a` (or the expression `b >= a`).
 
 Returns `true` if `a` is less than or equal to `b`. Otherwise, returns `false`.
 
@@ -655,12 +664,37 @@ a / b						  (b must be a nonzero complex number, b != 0 + 0𝒊)
 ## Complex Exponentiation
 
 ```txt
-a^b
-= (x + y𝒊)^(u + v𝒊)
-= |a|^(u + v𝒊) * cis(arg(a))^(u + v𝒊)					  (de Moivre's formula)
-= ???										   (TBA: idk how this step is done)
-= (x^2 + y^2)^(u/2)  *  exp(-v * arg(a))  *  cis(u*arg(a) + v*ln(x^2 + y^2)/2)
-  ---- term 1 -----     ---- term 2 ----     ------------ term 3 -------------
+a ^ b
+= (a ^ u) * (a ^ v𝒊)
+   Term 1    Term 2
+```
+
+**Term 1:**
+
+```txt
+(a ^ u)
+= (( r * exp(𝒊 * theta) ) ^ u)									  (let r = |a|)
+= r^u * exp(𝒊 * theta * u)
+= (x^2 + y^2) ^ (u/2) * cis(theta * u)
+```
+
+**Term 2:**
+
+```txt
+(a ^ v𝒊)
+= exp(v𝒊 * ln(r*exp(𝒊 * theta)))			 (exponentiate, let theta = arg(a))
+= exp(v𝒊 * (ln(r) + 𝒊 * theta))										   (expand)
+= exp(-v * theta) * exp(𝒊 * v * ln(r))					(distribute and expand)
+= exp(-v * arg(a)) * cis(v * ln(r))
+```
+
+**Substitute back:**
+
+```txt
+(a ^ u) * (a ^ v𝒊)
+= [ (x^2 + y^2) ^ (u/2) * cis(theta * u) ] * [ exp(-v * arg(a)) * cis(v * ln(r)) ]
+= (x^2 + y^2) ^ (u/2)  *  exp(-v * arg(a))  *  cis(u*arg(a) + v*ln(x^2 + y^2)/2)
+  ----- term 1 ------     ---- term 2 ----     ------------ term 3 -------------
 ```
 
 ## Complex Conjugate
