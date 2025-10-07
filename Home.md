@@ -4,7 +4,9 @@ Welcome to WHAT, an acronym for ***Wiki Have All Things***, a Wiki for Dependenc
 
 This Wiki offers the most up-to-date information for every modules in this repository! You can locate the wiki section for the module by their names on the pages.
 
-For information about the repository, you can check out the Repository page.
+For information about the repository, you can check out the [Repository](https://github.com/EternalAbby/Dependency-Injection-Extravagant.luau/wiki/!-Repository) page.
+
+For tutorials in the repository, you can check out the [Tutorial](https://github.com/EternalAbby/Dependency-Injection-Extravagant.luau/wiki/!-Tutorial) page.
 
 # Purpose
 
