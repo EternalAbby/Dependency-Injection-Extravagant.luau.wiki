@@ -273,31 +273,31 @@ As of v1.1.0, support for `number` primitive types are not implemented, yet. How
 
 This sub-section includes every raw methods that are the equivalent counterparts of the `Metamethods - Basic Arithmetic Operation` section.
 
-### :raw_unm(): nil
+### :raw_unm(): boolean
 
 ---
 
 Modify the components of `self` to its additive inverse.
 
-### :raw_add(...: AnyNumber): nil
+### :raw_add(...: AnyNumber): boolean
 
 ---
 
 Modify the components of `self` by performing addition to it for each operand.
 
-### :raw_sub(...: AnyNumber): nil
+### :raw_sub(...: AnyNumber): boolean
 
 ---
 
 Modify the components of `self` by performing subtraction to it for each operand.
 
-### :raw_mul(...: AnyNumber): nil
+### :raw_mul(...: AnyNumber): boolean
 
 ---
 
 Modify the components of `self` by performing multiplication to it for each operand.
 
-### :raw_div(...: AnyNumber): nil
+### :raw_div(...: AnyNumber): boolean
 
 ---
 
@@ -305,7 +305,7 @@ Modify the components of `self` by performing division to it for each operand.
 
 At any point, attempting to divide by 0 (or the complex number, `0 + 0𝒊`) will throw an error.
 
-### :raw_idiv(...: AnyNumber): nil
+### :raw_idiv(...: AnyNumber): boolean
 
 ---
 
@@ -323,7 +323,7 @@ Although this raw method is defined in the source code, it does not have any fun
 
 *Note: As of v1.1.0, attempting to use this raw method will always throw an error.*
 
-### :raw_pow(...: AnyNumber): nil
+### :raw_pow(...: AnyNumber): boolean
 
 ---
 
@@ -394,13 +394,13 @@ Similar to `:argument` method.
 
 Returns the result.
 
-### :raw_conjugate(): nil
+### :raw_conjugate(): boolean
 
 ---
 
 Modify `self` to its conjugate.
 
-Returns `nil`
+Returns `true`
 
 ## Raw Methods - Other
 
