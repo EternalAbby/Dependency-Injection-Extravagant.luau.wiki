@@ -80,15 +80,16 @@ export type Timer = setmetatable<{
 	_stopTime: number,
 	_pauseTime: number,
 	_isActive: boolean,
-	_id: TimerId
+	_id: TimerId,
+	_protected: boolean
 }, typeof(module)>
 ```
 
-*Note: As of v1.0.0, these keys can be written to. However, these keys are only meant to be **read only**, they are not meant to be manually modified as doing so may cause unexpected results with the simulation of a `Timer` object.*
+*Note: As of v1.0.0, these keys can be written to by the user. These keys are only meant to be **read only**, meaning they are not meant to be manually modified. Manually modifying these properties may cause unexpected results with the simulation of the `Timer` object, resulting in its `Unknown` state.*
 
 ## Constructors
 
-### .new(duration: number, id: TimerId): Timer
+### .new(id: TimerId, duration: number): Timer
 
 ---
 
@@ -208,13 +209,71 @@ Returns the result.
 
 ### :SetDuration(seconds: number): boolean
 
+---
+
 Sets the duration of `self` to the `seconds` parameter. `seconds` must not be a special number.
 
 If `self` is not a valid `Timer` object, throws an assertion error.
 
 Returns `true`.
 
+### :IsActive(): boolean
+
+---
+
+Checks whether `self` is in its `Active` state.
+
+If `self` is not a valid `Timer` object, throws an assertion error.
+
+Returns a boolean as the result.
+
+### :IsInactive(): boolean
+
+---
+
+Checks whether `self` is in its `Inactive` state.
+
+If `self` is not a valid `Timer` object, throws an assertion error.
+
+Returns a boolean as the result.
+
+### :IsPaused(): boolean
+
+---
+
+Checks whether `self` is in its `Paused` state.
+
+If `self` is not a valid `Timer` object, throws an assertion error.
+
+Returns a boolean as the result.
+
+## Metamethods
+
+### .__index()
+
+---
+
+Points back to the module. **This feature is not a bug.**
+
+### .__newindex(self: Timer, key: any, value: any): nil
+
+---
+
+Throws an error.
+
+### .__metatable
+
+---
+
+Returns `"Timer"`.
+
+## Deprecated/Removed
+
 ### :isRunning(): boolean
+
+---
+
+> Removed: As of v1.1.0, it is replaced by `:IsActive()` due to it having a better name. There was also an error in the description which is fixed in the new method.
 
 Checks whether `self` is running.
 
@@ -224,22 +283,12 @@ Returns `true`.
 
 ### :isEnded(): boolean
 
+---
+
+> Removed: As of v1.1.0, it is replaced by `:IsInactive()` due to it having a better name. There was also an error in the description which is fixed in the new method.
+
 Checks whether `self` has ended.
 
 If `self` is not a valid `Timer` object, throws an assertion error.
 
 Returns `true`.
-
-## Metamethods
-
-### .__index()
-
-Points back to the module. **This feature is not a bug.**
-
-### .__newindex(self: Timer, key: any, value: any): nil
-
-Throws an error.
-
-### .__metatable
-
-Returns `"Timer"`.
