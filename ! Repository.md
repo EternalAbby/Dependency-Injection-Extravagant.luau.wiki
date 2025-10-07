@@ -22,6 +22,8 @@ This Wiki is called WHAT, an acronym for ***Wiki Have All Things***. It is made 
 
 Some wiki pages will deviate from this layout, but they will always include these.
 
+This wiki also includes tutorials. They are created for users to get into using the modules. You can check it out the main [wiki page](https://github.com/EternalAbby/Dependency-Injection-Extravagant.luau/wiki/!-Tutorial).
+
 # Facts!
 
 These are facts about the repository as a whole. Every new facts are added at the top every time in no particular order.
