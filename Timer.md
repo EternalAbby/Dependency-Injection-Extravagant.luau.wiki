@@ -89,7 +89,7 @@ export type Timer = setmetatable<{
 
 ## Constructors
 
-### .new(id: TimerId, duration: number): Timer
+### .new(id: TimerId, duration: number, protected: boolean?): Timer
 
 ---
 
@@ -98,6 +98,8 @@ Creates a new `Timer` object with the specified `duration` and `id` parameters.
 These parameters must be specified as there are no default values for them. `duration` must be a positive number (excluding special numbers).
 
 If a `Timer` object with the specified `id` already exists, the module will throw an assertion error.
+
+An optional `protected` parameter which makes the new `Timer` object protected. Protected `Timer` objects cannot be removed by the module.
 
 Returns the new `Timer` object. If failed, throws an assertion error.
 
