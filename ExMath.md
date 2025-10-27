@@ -88,7 +88,7 @@ mid = left + (right - left) / 2
 For Binary Search, int division (`//`) is used instead of division (`/`) as indices in arrays are whole numbers.
 ```
 
-Although this formula is amazing, it is not necessarily needed in Luau. A `number` primitive type in Luau is a 64-bit IEEE 753 double precision number. That means, it can represent integers up to 2^53 exacty, and up to 2^1023 with precision loss. These numbers are absurdly large, so this function's formula would not serve its main purpose in a general use-case.
+Although this formula is amazing, it is not necessarily needed in Luau. A `number` primitive type in Luau is a 64-bit IEEE 753 double precision number. That means, it can represent integers up to 2^53 exactly, and up to 2^1023 with precision loss. These numbers are absurdly large, so this function's formula would not serve its main purpose in a general use-case.
 
 Returns the computed value.
 

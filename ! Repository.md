@@ -115,11 +115,11 @@ That's the neat part! You don't have to!
 
 Every modules made in this repository is only meant for utility purposes. If you don't need any of them in your projects, you don't have to use anything from here.
 
-That said, modules are prioritized to be made such that they work in Roblox Studio, and not targetted towards pure Luau. If the wiki page for the module does specify that it can be used in pure Luau, you can be absolutely sure of that.
+That said, modules are prioritized to be made such that they work in Roblox Studio, and not targeted towards pure Luau. If the wiki page for the module does specify that it can be used in pure Luau, you can be absolutely sure of that.
 
 ## What is the meaning of `vMAJOR.MINOR.PATCH` that is used for everything in this repository?
 
-This repository uses [Sementic Versioning](https://semver.org/), a set of rules made for versioning.
+This repository uses [Semantic Versioning](https://semver.org/), a set of rules made for versioning.
 
 My reasons behind this choice can also be found on the same [page](https://semver.org/#why-use-semantic-versioning).
 

@@ -333,7 +333,7 @@ Performs matrix addition.
 
 Performs matrix subtraction.
 
-### ._mul(a: StaticMatrix | number, b: StaticMatrix | number): StaticMatrix
+### .__mul(a: StaticMatrix | number, b: StaticMatrix | number): StaticMatrix
 
 ---
 

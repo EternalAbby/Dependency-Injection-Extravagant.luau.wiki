@@ -8,11 +8,11 @@ You have been warned.
 
 # What is this module?
 
-`TypeCheck` is a Luau module made for handling runtime **type checking**! It is nspired by another open-sourced Luau module, called `t`, which also handles runtime type checking.
+`TypeCheck` is a Luau module made for handling runtime **type checking**! It is inspired by another open-sourced Luau module, called `t`, which also handles runtime type checking.
 
 In any computer language, assuring a type is correct can be a struggle for most people due to how complex a type may be. Because of this, typechecking can be a pain to get right and handled within your scripts, especially when the type can have many edge cases that you might not know about!
 
-With this *open-sourced* module, it has already handled those type checking for you, all you have to do is to call the proper functions and apply tyoe casting appropriately.
+With this *open-sourced* module, it has already handled those type checking for you, all you have to do is to call the proper functions and apply type casting appropriately.
 
 This module works for pure Luau.
 
@@ -60,7 +60,7 @@ Optional `exclude_nil` parameter filters `nil`. By default, it is `false`.
 
 Returns `true` if `candidate` is a `table` primitive type.
 
-### .isArray(candidate: {[number]: any}, ignore_PrerequsiteChecks: boolean?): boolean
+### .isArray(candidate: {[number]: any}, ignore_PrerequisiteChecks: boolean?): boolean
 
 ---
 
@@ -68,7 +68,7 @@ Returns `true` if `candidate` is a `table` primitive type, and has only a index-
 
 In other words, returns `true` if `candidate` is a valid `array`.
 
-### .isDictionary(candidate: {[any]: any}, ignore_PrerequsiteChecks: boolean?): boolean
+### .isDictionary(candidate: {[any]: any}, ignore_PrerequisiteChecks: boolean?): boolean
 
 ---
 

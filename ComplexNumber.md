@@ -205,7 +205,7 @@ Creates a new `ComplexNumber` object that is the result of computing the `cis()`
 
 This function is equivalent to computing the trigonometry expression: `cos(theta) + 𝒊 sin(theta)`. Subsequently, it is also the result of Euler's formula: `e^(i * theta) = exp(𝒊 * theta)`.
 
-For a quick summary, this is due to the forumla's property, which states: "...establishes the relationship between the trignometric functions and the complex exponential function" (Wikipedia). For more details, please refer to the [Wikipedia](https://en.wikipedia.org/wiki/Euler%27s_formula) page for Euler's formula.
+For a quick summary, this is due to the forumla's property, which states: "...establishes the relationship between the trigonometric functions and the complex exponential function" (Wikipedia). For more details, please refer to the [Wikipedia](https://en.wikipedia.org/wiki/Euler%27s_formula) page for Euler's formula.
 
 Returns the new `ComplexNumber` object. If failed, throws an assertion error.
 
@@ -315,7 +315,7 @@ For each operand, the int division property will take affect. That means, the qu
 
 At any point, attempting to divide by 0 (or the complex number, `0 + 0𝒊`) will throw an error.
 
-### :raw_mod(): nli
+### :raw_mod(): nil
 
 ---
 
@@ -458,7 +458,7 @@ Creates a new `ComplexNumber` object that is the additive inverse of `a`.
 
 Returns the new `ComplexNumber` object. If `a` is not a `ComplexNumber`, throws an error.
 
-### .__add(a: Anynumber, b: Anynumber): ComplexNumber
+### .__add(a: AnyNumber, b: AnyNumber): ComplexNumber
 
 ---
 
@@ -466,7 +466,7 @@ Creates a new `ComplexNumber` object that is the sum of `a` and `b`.
 
 Returns the new `ComplexNumber` object. If neither `a`, or `b` is the correct type, throws an error.
 
-### .__sub(a: Anynumber, b: Anynumber): ComplexNumber
+### .__sub(a: AnyNumber, b: AnyNumber): ComplexNumber
 
 ---
 
@@ -474,7 +474,7 @@ Creates a new `ComplexNumber` object that is the difference of `a` and `b`.
 
 Returns the new `ComplexNumber` object. If neither `a`, or `b` is the correct type, throws an error.
 
-### .__mul(a: Anynumber, b: Anynumber): ComplexNumber
+### .__mul(a: AnyNumber, b: AnyNumber): ComplexNumber
 
 ---
 
@@ -482,7 +482,7 @@ Creates a new `ComplexNumber` object that is the product of `a` and `b`.
 
 Returns the new `ComplexNumber` object. If neither `a`, or `b` is the correct type, throws an error.
 
-### .__div(a: Anynumber, b: Anynumber): ComplexNumber
+### .__div(a: AnyNumber, b: AnyNumber): ComplexNumber
 
 ---
 
@@ -492,7 +492,7 @@ Attempting to divide by 0 will throw an error.
 
 Returns the new `ComplexNumber` object. If neither `a`, or `b` is the correct type, throws an error.
 
-### .__idiv(a: Anynumber, b: Anynumber): ComplexNumber
+### .__idiv(a: AnyNumber, b: AnyNumber): ComplexNumber
 
 ---
 
@@ -504,13 +504,13 @@ Equivalent to using `.__div()` metamethod, then applying `math.floor()` to the r
 
 Returns the new `ComplexNumber` object. If neither `a`, or `b` is the correct type, throws an error.
 
-#### .__mod(a: Anynumber, b: Anynumber): nil
+#### .__mod(a: AnyNumber, b: AnyNumber): nil
 
 Although this metamethod is defined in the source code, it does not have any functionality. This method is planned.
 
 As of v1.0.0, attempting to use the `%` operator will always throw an error.
 
-### .__pow(a: Anynumber, b: Anynumber): ComplexNumber
+### .__pow(a: AnyNumber, b: AnyNumber): ComplexNumber
 
 ---
 

@@ -8,7 +8,7 @@ Although they are very useful for general use cases when validation of an instan
 
 From that motivation, this *open-sourced* module was created. With this module, you are able to perform this niche use case without any trouble! All of your worries have been resolved, all thanks to this module. Easily *direct* to your target destination without any further implementation needed!
 
-*Note: This module is not made to replace built-in methods, rather it only aids you with more funcionality from those methods. Please read the `Performance notes` section in the `Documentation` section for more details.*
+*Note: This module is not made to replace built-in methods, rather it only aids you with more functionality from those methods. Please read the `Performance notes` section in the `Documentation` section for more details.*
 
 This module only works for Roblox Studio.
 
@@ -83,7 +83,7 @@ Computes the full directory path of `root`.
 
 Unlike the built-in `Instance:GetFullName()`, this function returns an array of strings instead. Allows more flexibility with the ancestors of `root`.
 
-In Luau, arrays are 1-indexed, so the starting element is at index 1. `root` is the starting element. Every subsequent ancestor is *appended* into the array. This process stops at the service provider ancestor of `root`, meaning before it appends the Datamodel `game` into the array.
+In Luau, arrays are 1-indexed, so the starting element is at index 1. `root` is the starting element. Every subsequent ancestor is *appended* into the array. This process stops at the service provider ancestor of `root`, meaning before it appends the DataModel `game` into the array.
 
 Returns the computed array.
 
@@ -95,11 +95,11 @@ Compute the full directory path to `root`.
 
 Unlike the built-in `Instance:GetFullName()`, this function returns an array of instances instead. Allows more flexibility with the ancestors of `root`.
 
-In Luau, arrays are 1-indexed, so the starting element is at index 1. `root` is the starting element. Every subsequent ancestor is *appended* into the array. This process stops at the service provider ancestor of `root`, meaning before it appends the Datamodel `game` in the array.
+In Luau, arrays are 1-indexed, so the starting element is at index 1. `root` is the starting element. Every subsequent ancestor is *appended* into the array. This process stops at the service provider ancestor of `root`, meaning before it appends the DataModel `game` in the array.
 
 Returns the computed array.
 
-### .FindFirstInstance(name: string | {string}): Instance?
+### .FindFirstInstance_GD(name: string | {string}): Instance?
 
 ---
 
@@ -109,9 +109,31 @@ Attempts to find the first `Instance` object that satisfies the `name` parameter
 
 Returns the `Instance` if found. Otherwise, returns `nil`.
 
-*Note: As of v1.0.0, this module uses the iterative solution of this function. Due to how the algorithm for this function (Depth-first search) is created, this function is theoretically slower than its recursive counterpart. However, to conserve computational resources (and the fact that it is only approaximately 2 times slower in microseconds for practical use cases), the iterative solution is preferred.*
+This function uses the built-in `Instance:GetDescendants()` to perform this operation.
 
-*~~Note: As of v1.0.0, there are internally 2 implementations of this function: recursive, and iterative. Currently, the iterative solution is used in the module's source code. This is to prevent excessive memory usages when using this function on deep searches. However, through testing on **high sample sizes**, and deep searches (5 layers), the iterative solution is much slower than the recursive solution, due to overhead when doing searches. This isn't the case for singular iterations, so it is quite odd when testing. It should be noted that iterative solutions are theoretically faster than recursive solutions. Actively finding a possible optimization to the iterative solution.~~*
+### .FindFirstInstance_IterDFS(name: string | {string}): Instance?
+
+---
+
+Attempts to find the first `Instance` object that satisfies the `name` parameter.
+
+`name` can either be in the format from the built-in `Instance:GetFullName()`, or in the format from the module's `.GetFullNameAsStringArray()` function.
+
+Returns the `Instance` if found. Otherwise, returns `nil`.
+
+This function uses an iterative approach to perform this operation.
+
+### .FindFirstInstance_RecurDFS(name: string | {string}): Instance?
+
+---
+
+Attempts to find the first `Instance` object that satisfies the `name` parameter.
+
+`name` can either be in the format from the built-in `Instance:GetFullName()`, or in the format from the module's `.GetFullNameAsStringArray()` function.
+
+Returns the `Instance` if found. Otherwise, returns `nil`.
+
+This function uses a recursive approach to perform this operation.
 
 ### .FindFirstDescendant(root: Instance, target: string, depth: number?, mode: ("default" | "class" | "inherit")?): Instance?
 
@@ -167,7 +189,7 @@ Optionally, the `depth` parameter (def. 2) can be provided into this function. B
 
 Returns a boolean as the result of the function. If provided with `depth`, returns the `Instance` found. If failed, returns `nil`.
 
-### .IsDescendanOf(root: Instance, target: Instance, depth: number?): (boolean, Instance?)
+### .IsDescendantOf(root: Instance, target: Instance, depth: number?): (boolean, Instance?)
 
 ---
 
@@ -178,3 +200,21 @@ This function is similar to its built-in counterpart, `root:IsDescendantOf(targe
 Optionally, the `depth` parameter (def. 2) can be provided into this function. By default, this functionality is not used until specified with an integer.
 
 Returns a boolean as the result of the function. If provided with `depth`, returns the `Instance` found. If failed, returns `nil`.
+
+## Deprecated/Removed
+
+### .FindFirstInstance(name: string | {string}): Instance?
+
+---
+
+> Removed as of v1.2.0, it is replaced by `.FindFirstInstance_IterDFS()` due to it having a better name and other functions with similar names. It also did not work with the module's `.GetFullNameAsStringArray()` function, which is fixed in the replacement function.
+
+Attempts to find the first `Instance` object that satisfies the `name` parameter.
+
+`name` can either be in the format from the built-in `Instance:GetFullName()`, or in the format from the module's `.GetFullNameAsStringArray()` function.
+
+Returns the `Instance` if found. Otherwise, returns `nil`.
+
+*Note: As of v1.0.0, this module uses the iterative solution of this function. Due to how the algorithm for this function (Depth-first search) is created, this function is theoretically slower than its recursive counterpart. However, to conserve computational resources (and the fact that it is only approximately 2 times slower in microseconds for practical use cases), the iterative solution is preferred.*
+
+*~~Note: As of v1.0.0, there are internally 2 implementations of this function: recursive, and iterative. Currently, the iterative solution is used in the module's source code. This is to prevent excessive memory usages when using this function on deep searches. However, through testing on **high sample sizes**, and deep searches (5 layers), the iterative solution is much slower than the recursive solution, due to overhead when doing searches. This isn't the case for singular iterations, so it is quite odd when testing. It should be noted that iterative solutions are theoretically faster than recursive solutions. Actively finding a possible optimization to the iterative solution.~~*
