@@ -1,3 +1,9 @@
+# // DEPRECATED NOTICE \\\
+
+Refer to main README.md for more details about the deprecation.
+
+Information on the Wiki will be up-to-date as of DIE v1.4.0. Corrections may be done over time if needed.
+
 # Introduction
 
 Welcome to WHAT, an acronym for ***Wiki Have All Things***, a Wiki for Dependency Injection Extravagant!

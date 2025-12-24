@@ -201,7 +201,7 @@ These are functions that are defined within this module. These can be used by th
 
 ---
 
-Creates a new `ComplexNumber` object that is the result of computing the `cis()` trignometry function using the `theta` (angle value is in radians) parameter.
+Creates a new `ComplexNumber` object that is the result of computing the `cis()` trigonometry function using the `theta` (angle value is in radians) parameter.
 
 This function is equivalent to computing the trigonometry expression: `cos(theta) + 𝒊 sin(theta)`. Subsequently, it is also the result of Euler's formula: `e^(i * theta) = exp(𝒊 * theta)`.
 
@@ -378,6 +378,14 @@ Returns a `boolean` determining whether `self` is greater than or equal to every
 
 This sub-section includes every raw methods that are the equivalent counterparts of the `Methods` section.
 
+### :raw_clone(): RawComplexNumber
+
+---
+
+Similar to `:clone()` method.
+
+Returns a new `RawComplexNumber` object whose components are from `self`.
+
 ### :raw_magnitude(): number
 
 ---
@@ -430,7 +438,7 @@ These are essentially properties within the `metatable` for `ComplexNumber` obje
 
 ---
 
-This is pointed back into the module. **This feature is not a bug.**
+This metamethod points to an internal table which stores all methods for `ComplexNumber` object.
 
 With this metamethod, it makes **O**bject-**O**rientated **P**rogramming (OOP) possible by allowing syntactic sugar for `ComplexNumber` objects.
 
@@ -682,7 +690,7 @@ a ^ b
 
 ```txt
 (a ^ v𝒊)
-= exp(v𝒊 * ln(r*exp(𝒊 * theta)))			 (exponentiate, let theta = arg(a))
+= exp(v𝒊 * ln(r*exp(𝒊 * theta)))			 (exponentiation, let theta = arg(a))
 = exp(v𝒊 * (ln(r) + 𝒊 * theta))										   (expand)
 = exp(-v * theta) * exp(𝒊 * v * ln(r))					(distribute and expand)
 = exp(-v * arg(a)) * cis(v * ln(r))

@@ -6,7 +6,9 @@ It is purposely created with only the standard library from Luau in mind. As suc
 
 Thankfully, even with such limiting factors, it is still possible to simulate them by using the built-in `os.clock()` function (included in the standard library.) By performing simple math, we are able to calculate and keep track of the time without the use of those aforementioned functions. That is how this module is made possible.
 
-*Note: Despite having a solution to this challenge, this module is still very limited in what it can do and what could be added upon, because of the fact that there aren't many available functions to make use of. As such, a variant made for `Roblox Studio` might be created to allow more diverse functionality to the module.*
+~~*Note: Despite having a solution to this challenge, this module is still very limited in what it can do and what could be added upon, because of the fact that there aren't many available functions to make use of. As such, a variant made for `Roblox Studio` might be created to allow more diverse functionality to the module.*~~
+
+This variant, named `TimerRBX`, is no longer being worked on. Its source code during development can be found on the repository along with information in the source code about the ideas and plans for the module.
 
 This module works for pure Luau.
 
@@ -45,14 +47,14 @@ There are 4 states that a `Timer` object can be in: active, inactive, and paused
 3. Paused: This state is used when the `:Pause()` method is used. Internally, this state is recognized when the start time, stop time, and pause time is set and the active property is false.
 4. Unknown: This state is used when the `Timer` object is "broken". Internally, this state is recognized when a property is set incorrectly, typically via manual write and not from the module itself. As long as `_id` and `_duration` are specified correctly, calling `:Start()` will reset the `Timer` object if it is not set to active. Otherwise, call `:Stop()` then `:Start()`. It is important to note that this state should be avoided at all costs.
 
-### TimerId type
+### Timer_Identifier type
 
 ---
 
-A type for the `_id` key in a `Timer` object.
+A type for the `id` key in a `Timer` object.
 
 ```lua
-type TimerId = string | number
+type Timer_Identifier = string | number
 ```
 
 ### TimerStorage type
@@ -62,7 +64,7 @@ type TimerId = string | number
 A type for storing `Timer` objects internally.
 
 ```lua
-type TimerStorage = {[TimerId]: Timer}
+type TimerStorage = {[Timer_Identifier]: Timer}
 ```
 
 ### Timer export type
@@ -75,13 +77,16 @@ A valid `Timer` *type* is a `table` primitive type with the following keys and t
 
 ```lua
 export type Timer = setmetatable<{
-	_duration: number,
-	_startTime: number,
-	_stopTime: number,
-	_pauseTime: number,
-	_isActive: boolean,
-	_id: TimerId,
-	_protected: boolean
+	duration: number,
+	
+	startTime: number,
+	stopTime: number,
+	pauseTime: number,
+	
+	isActive: boolean,
+	
+	id: Timer_Identifier,
+	protected: boolean
 }, typeof(module)>
 ```
 
@@ -89,7 +94,7 @@ export type Timer = setmetatable<{
 
 ## Constructors
 
-### .new(id: TimerId, duration: number, protected: boolean?): Timer
+### .new(id: Timer_Identifier, duration: number, protected: boolean?): Timer
 
 ---
 
@@ -105,23 +110,19 @@ Returns the new `Timer` object. If failed, throws an assertion error.
 
 ## Functions
 
-### .remove(id: TimerId): boolean
+These are only accessible from the module itself.
+
+### .destroy(id: Timer_Identifier): boolean
 
 ---
 
 Removes the `Timer` object stored within the module by using the `id` parameter. If `id` is an incorrect type, throws an assertion error.
 
-Returns a boolean to determine whether there was a `Timer` object to remove.
+Attempting to destroy a protected `Timer` throws an assertion error.
 
-### .getTimer(id: TimerId): Timer?
+Returns a boolean to determine whether there was a `Timer` object to destroy.
 
----
-
-Attempts to get the `Timer` object by using the `id` parameter. If `id` is an incorrect type, throws an assertion error.
-
-Returns the `Timer` object if found.
-
-### .hasTimer(id: TimerId): boolean
+### .hasTimer(id: Timer_Identifier): boolean
 
 ---
 
@@ -141,7 +142,9 @@ Returns a boolean to determine the validation.
 
 ## Methods
 
-### :Start(): boolean
+In any case, if `self` is not a valid `Timer` object, the method will throw an assertion error.
+
+### :Start(): nil
 
 ---
 
@@ -151,13 +154,9 @@ This operation only works if `self` isn't in the `Active` state.
 
 When called, this operation sets the start time and stop time for `self`, and set it to be active, essentially changing it to the `Active` state.
 
-If `self` is not a valid `Timer` object, throws an assertion error.
-
-Returns `true` if the operation was successful. If the `Timer` was in the `Active` state, returns `false`.
-
 In any case, this method should reset the `Timer` object to a safe state (`Active` state), even if the `Timer` object is in the `Unknown` state.
 
-### :Resume(): boolean
+### :Resume(): nil
 
 ---
 
@@ -167,11 +166,7 @@ This operation only works if `self` is in the `Paused` state.
 
 When called, this operation sets the stop time using the pause time for `self`, essentially changing it to the `Active` state.
 
-If `self` is not a valid `Timer` object, throws an assertion error.
-
-Returns `true` if the operation was successful. If the `Timer` was in the `Active` state, returns `false`.
-
-### :Pause(): boolean
+### :Pause(): nil
 
 ---
 
@@ -181,11 +176,7 @@ This operation only works if `self` is in the `Active` state.
 
 When called, this operation sets the pause time for `self` and changes it to be not active, essentially changing it to the `Paused` state.
 
-If `self` is not a valid `Timer` object, throws an assertion error.
-
-Returns `true` if the operation was successful. If the `Timer` was in the `Paused` state or `Inactive` state, returns `false`.
-
-### :Stop(): boolean
+### :Stop(): nil
 
 ---
 
@@ -195,29 +186,23 @@ This operation only works if `self` is in the `Active` state.
 
 When called, this operation sets every properties of `self` to the default values, essentially changing it the `Inactive` state.
 
-If `self` is not a valid `Timer` object, throws an assertion error.
-
-Returns `true` if the operation was successful. If the `Timer` was in the `Inactive` state, returns `false`.
-
 ### :GetCurrentTime(): number
 
 ---
 
-Computes the amount of time remaining using math.
+Computes the amount of time remaining for `self`.
 
-If `self` is not a valid `Timer` object, throws an assertion error.
+This method accurately computes the result by saving `os.clock()` as soon as the method is called and uses math to compute the time since the beginning of the initial call.
 
-Returns the result.
+Returns the result. If `self` is in Inactive state, returns `-1` instead.
 
-### :SetDuration(seconds: number): boolean
+### :SetDuration(duration: number): nil
 
 ---
 
-Sets the duration of `self` to the `seconds` parameter. `seconds` must not be a special number.
+Sets `self.duration` to `duration`. This is in units of seconds.
 
-If `self` is not a valid `Timer` object, throws an assertion error.
-
-Returns `true`.
+`duration` must be a positive number.
 
 ### :IsActive(): boolean
 
@@ -225,7 +210,7 @@ Returns `true`.
 
 Checks whether `self` is in its `Active` state.
 
-If `self` is not a valid `Timer` object, throws an assertion error.
+This method can be used to update Timer state. It *may* be able to detect `Unknown` state.
 
 Returns a boolean as the result.
 
@@ -235,7 +220,7 @@ Returns a boolean as the result.
 
 Checks whether `self` is in its `Inactive` state.
 
-If `self` is not a valid `Timer` object, throws an assertion error.
+This method can be used to update Timer state. It *may* be able to detect `Unknown` state.
 
 Returns a boolean as the result.
 
@@ -245,7 +230,7 @@ Returns a boolean as the result.
 
 Checks whether `self` is in its `Paused` state.
 
-If `self` is not a valid `Timer` object, throws an assertion error.
+This method *may* be able to detect `Unknown` state.
 
 Returns a boolean as the result.
 
@@ -255,19 +240,27 @@ Returns a boolean as the result.
 
 ---
 
-Points back to the module. **This feature is not a bug.**
+This metamethod points to an internal table which stores all methods for `Timer` object.
 
 ### .__newindex(self: Timer, key: any, value: any): nil
 
 ---
 
-Throws an error.
+Attempting to add a new key throws an error.
 
 ### .__metatable
 
 ---
 
-Returns `"Timer"`.
+Returns `"Timer"`. Cannot be used to get the internal metatable.
+
+### .__tostring(self: Timer): string
+
+---
+
+Performs `self:GetCurrentTime()` then formats the result into a time format of `HH:MM:SS.SSS`.
+
+If `self` is in Inactive state, returns `00:00:00.000`.
 
 ## Deprecated/Removed
 
@@ -281,7 +274,7 @@ Checks whether `self` is running.
 
 If `self` is not a valid `Timer` object, throws an assertion error.
 
-Returns `true`.
+Returns `true`. [Supposed to be: Returns a boolean to determine the result]
 
 ### :isEnded(): boolean
 
@@ -293,4 +286,24 @@ Checks whether `self` has ended.
 
 If `self` is not a valid `Timer` object, throws an assertion error.
 
-Returns `true`.
+Returns `true`. [Supposed to be: Returns a boolean to determine the result]
+
+### .getTimer(id: TimerId): Timer?
+
+---
+
+> Removed: As of v1.2.0, it is removed. This is to reduce any unexpected behavior from maliciously accessing `Timer` objects.
+
+Attempts to get the `Timer` object by using the `id` parameter. If `id` is an incorrect type, throws an assertion error.
+
+Returns the `Timer` object if found.
+
+### .remove(id: TimerId): boolean
+
+---
+
+> Removed: As of v1.2.0, it is replaced by `.destroy()` which serves as a better name.
+
+Removes the `Timer` object stored within the module by using the `id` parameter. If `id` is an incorrect type, throws an assertion error.
+
+Returns a boolean to determine whether there was a `Timer` object to remove.

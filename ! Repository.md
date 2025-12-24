@@ -101,7 +101,7 @@ print(num3) -- (11 + 13i)
 
 " - 27/08/2025
 
-Furthermore, Abby's reason to keep this is because it was funny. If it was unsafe then it will not be added. End of fact.
+Furthermore, Abby's reason to keep this is because it was funny. If it was unsafe then it will not be added. End of fact. NOTE: This was changed for DIE v1.4.0.
 
 - On the release of the `Matrix` module, it almost had "cursed syntax" with the `.new()` constructor. This is due to the fact that parenthesis can be removed when calling a function with any amount of parameters in Luau and/or explicit type casting is needed to prevent type errors. Abby decided to split them up into 3 separate constructors so that this is no longer the case.
 
@@ -122,6 +122,8 @@ That said, modules are prioritized to be made such that they work in Roblox Stud
 This repository uses [Semantic Versioning](https://semver.org/), a set of rules made for versioning.
 
 My reasons behind this choice can also be found on the same [page](https://semver.org/#why-use-semantic-versioning).
+
+Although there are times when I break this, it's still somewhat justifiable for the change. I do document the critical changes in the release notes.
 
 ## What do we expect in the future?
 

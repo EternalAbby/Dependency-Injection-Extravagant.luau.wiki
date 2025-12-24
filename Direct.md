@@ -1,3 +1,9 @@
+# // DEPRECATED NOTICE \\\
+
+`Instance:QueryDescendants()` method may have solutions to most methods in this module.
+
+This module is no longer maintained due to inefficiency in computations.
+
 # What is this module?
 
 `Direct` is a Luau module, specifically for the `Roblox Studio` game engine. It extends the functionalities of some methods in the `Instance` class to allow more control over the returned value from the `Explorer`.

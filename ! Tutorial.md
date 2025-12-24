@@ -43,5 +43,13 @@ Here's a list of tutorials ordered by `Tag - Difficulty`. This list is created t
 
 ## Beginner
 
-- [Beginner] [Luau] [Roblox Studio] [Timer] [Getting Started with Timer module](https://github.com/EternalAbby/Dependency-Injection-Extravagant.luau.wiki/Getting-Started-with-Timer-module)
-- [Beginner] [Luau] [Roblox Studio] [ComplexNumber] [Getting Started with ComplexNumber module](https://github.com/EternalAbby/Dependency-Injection-Extravagant.luau.wiki/Getting-Started-with-ComplexNumber-module)
+- [Beginner] [Luau] [Roblox Studio] [Timer] [Getting Started with Timer](https://github.com/EternalAbby/Dependency-Injection-Extravagant.luau.wiki/Getting-Started-with-Timer)
+- [Beginner] [Luau] [Roblox Studio] [ComplexNumber] [Getting Started with ComplexNumber](https://github.com/EternalAbby/Dependency-Injection-Extravagant.luau.wiki/Getting-Started-with-ComplexNumber)
+
+## Intermediate
+
+None.
+
+## Advanced
+
+None.

@@ -20,11 +20,15 @@ Every properties will return the most amount of digits representable in Luau.
 
 ### .e
 
-Returns Euler's number. (2.718281828459045...)
+Returns Euler's number.
+
+It is the following constant `2.718281828459045`.
 
 ### .tau
 
-Returns `2 * pi`. (6.283185307179586...)
+Returns `2 * pi`.
+
+It is the following constant `6.283185307179586`.
 
 ### .nan
 
@@ -34,19 +38,31 @@ Returns `0/0`. (nan, not a number)
 
 Returns the positive solution to `(a+b)/a = a/b`.
 
+It is the following constant `1.618033988749895`.
+
 ### golden_ratio_negative
 
 Returns the negative solution to `(a+b)/a = a/b`.
 
+It is the following constant `-0.6180339887498949`.
+
 ## Functions
+
+### .binet_formula(n: number): number
+
+Returns the result from the Binet's formula using `n` as input.
 
 ### .factorial(n: number): number
 
-Returns `n!`.
+Returns `n!`. Result may be large.
+
+This function is implemented in a naive approach. That means it is computationally expensive.
 
 ### .fibonacci(n: number): number
 
-Returns the `n`th Fibonacci number.
+Returns the `n`th Fibonacci number. Result may be large.
+
+This function is implemented in a naive approach. That means it is computationally expensive.
 
 ### .is_prime(n: number): boolean
 
@@ -60,6 +76,8 @@ Optimization Note:
 - Only checks up to the square root of `n`.
 - Does not perform `sqrt`. Instead uses the squaring approach.
 - Only checks using odd numbers as modulo.
+
+However, these are only improvements on the naive trial division approach. Better primality checks are available.
 
 Returns a boolean to determine whether `n` is a prime number.
 
@@ -110,7 +128,7 @@ Computes [Stirling's Approximation](https://en.wikipedia.org/wiki/Stirling%27s_a
 
 This function is asymptotically equivalent to the factorial of `n`.
 
-Returns the computed value.
+Returns the computed value. Result may be large.
 
 ### .triangular_number(n: number): number
 

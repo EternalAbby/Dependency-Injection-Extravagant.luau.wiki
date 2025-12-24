@@ -1,3 +1,7 @@
+# // DEPRECATED NOTICE \\\
+
+There are better alternatives available that can perform similar, if not better job at handling runtime type checking. An example of such is the `t` module.
+
 # Unstable Version Warning
 
 This module is still in its unstable state, any future changes could cause impacting problems on existing code.
